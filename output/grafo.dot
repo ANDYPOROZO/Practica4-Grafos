@@ -1,0 +1,13 @@
+strict digraph {
+Quito;
+Guayaquil;
+Cuenca;
+Manta;
+Loja;
+Quito -> Guayaquil [weight=120];
+Quito -> Cuenca [weight=100];
+Guayaquil -> Manta [weight=80];
+Cuenca -> Loja [weight=60];
+Manta -> Quito [weight=150];
+Loja -> Guayaquil [weight=90];
+}

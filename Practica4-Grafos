@@ -1,0 +1,69 @@
+# main.py
+import networkx as nx
+import matplotlib.pyplot as plt
+import os
+
+# --- Carpeta de salida ---
+output_dir = "output"
+os.makedirs(output_dir, exist_ok=True)
+
+# --- Grafo dirigido de vuelos ---
+G = nx.DiGraph()
+edges = [
+    ("Quito", "Guayaquil", 120),
+    ("Quito", "Cuenca", 100),
+    ("Guayaquil", "Manta", 80),
+    ("Cuenca", "Loja", 60),
+    ("Manta", "Quito", 150),
+    ("Loja", "Guayaquil", 90)
+]
+G.add_weighted_edges_from(edges)
+
+print("Conexiones del grafo:")
+for u, v, w in edges:
+    print(f"{u} -> {v} (costo {w})")
+
+# Guardar .dot (opcional)
+try:
+    nx.drawing.nx_pydot.write_dot(G, os.path.join(output_dir, "grafo.dot"))
+except Exception as e:
+    print(f"Error al guardar grafo.dot: {e}")
+
+# Graficar el grafo
+plt.figure(figsize=(7,5))
+pos = nx.spring_layout(G, seed=42)
+nx.draw(G, pos, with_labels=True, node_color="lightblue", node_size=2000, font_size=10, arrowsize=20)
+labels = nx.get_edge_attributes(G, 'weight')
+nx.draw_networkx_edge_labels(G, pos, edge_labels=labels)
+plt.title("Grafo de conexiones aéreas")
+plt.tight_layout()
+plt.savefig(os.path.join(output_dir, "grafo.png"))
+plt.show()
+
+# --- Árbol jerárquico de vuelos ---
+T = nx.DiGraph()
+T.add_edges_from([
+    ("Quito", "Guayaquil"),
+    ("Guayaquil", "Manta"),
+    ("Quito", "Cuenca"),
+    ("Cuenca", "Loja")
+])
+
+print("\nÁrbol jerárquico de vuelos:")
+for u, v in T.edges():
+    print(f"{u} -> {v}")
+
+# Guardar .dot (opcional)
+try:
+    nx.drawing.nx_pydot.write_dot(T, os.path.join(output_dir, "arbol.dot"))
+except Exception as e:
+    print(f"Error al guardar arbol.dot: {e}")
+
+# Graficar el árbol
+plt.figure(figsize=(6,5))
+pos_tree = nx.spring_layout(T, seed=5)
+nx.draw(T, pos_tree, with_labels=True, node_color="lightgreen", node_size=2000, font_size=10, arrows=True)
+plt.title("Árbol jerárquico de vuelos")
+plt.tight_layout()
+plt.savefig(os.path.join(output_dir, "arbol.png"))
+plt.show()

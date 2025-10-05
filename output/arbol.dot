@@ -1,0 +1,11 @@
+strict digraph {
+Quito;
+Guayaquil;
+Manta;
+Cuenca;
+Loja;
+Quito -> Guayaquil;
+Quito -> Cuenca;
+Guayaquil -> Manta;
+Cuenca -> Loja;
+}
